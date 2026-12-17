@@ -33297,6 +33297,231 @@
         "district": "종로",
         "dong": ""
       }
+    },
+    "modern-dombe": {
+      "name": "โมเดิร์นดมเบ สาขาสนามบิน",
+      "location": "ชั้น 1, 3029 1100-ro, เมืองเชจู, เชจู",
+      "menu": "โกกีกุกซู (ก๋วยเตี๋ยวหมูเชจู)",
+      "price": "13,000 วอน",
+      "tip": "",
+      "about": "ร้านโกกีกุกซูใกล้สนามบินเชจู เมนูเด่นคือก๋วยเตี๋ยวหมูเชจูเส้นโซบะทำเอง น้ำซุปเคี่ยวเองและหมูสามชั้นย่างถ่าน ส่วนจานหมูดำย่างติดกระดูก 'โมเดิร์นดมเบ' ก็ได้รับความนิยม มีที่จอดรถฟรี แวะได้สะดวกระหว่างทางไปสนามบิน",
+      "placeUrl": "https://place.map.kakao.com/1066303684",
+      "mapsUrl": "https://place.map.kakao.com/1066303684",
+      "mapsEmbedUrl": "https://maps.google.com/maps?q=%EC%A0%9C%EC%A3%BC%20%EC%A0%9C%EC%A3%BC%EC%8B%9C%201100%EB%A1%9C%203029%201%EC%B8%B5&hl=ko&z=16&output=embed",
+      "mapsProvider": "kakao",
+      "sourceType": "kakao",
+      "phone": "064-711-1693",
+      "hours": "매일 10:00 ~ 17:00",
+      "body": [],
+      "region": {
+        "city": "제주",
+        "district": "제주",
+        "dong": ""
+      },
+      "menuItems": [
+        {
+          "name": "제주고기국수",
+          "price": "₩13,000",
+          "recommend": true
+        },
+        {
+          "name": "제주비빔고기국수",
+          "price": "₩15,000",
+          "recommend": true
+        },
+        {
+          "name": "제주유지름(들기름)골동면",
+          "price": "₩13,000",
+          "recommend": true
+        },
+        {
+          "name": "모던돔베고기",
+          "price": "₩39,000"
+        }
+      ],
+      "category": "한식",
+      "score": "4.7",
+      "placeId": "1066303684",
+      "previewImage": "media/cover.jpg"
+    },
+    "singil-donkatsu": {
+      "name": "ร้านดงกัส (ชินกิล)",
+      "location": "ชั้น 1, 24-4 Yeongdeungpo-ro 84-gil, เขตยองดึงโพ, โซล",
+      "menu": "ดงกัสทำมือ",
+      "price": "9,000 วอน",
+      "tip": "",
+      "about": "ร้านดงกัสสไตล์ 'คยองยังชิก' ทำมือใกล้สถานีชินกิล ใช้หมูเกาหลีชิ้นหนาชุบแป้งบางทอดกรอบ เสิร์ฟกับซอสที่ทำจากผลไม้และสมุนไพร มีดงกัสชีส ดงกัสมันหวานชีส และปลาชุบเกล็ดขนมปังทอดด้วย ราคาราว 10,000 วอนก็อิ่มท้อง",
+      "placeUrl": "https://map.naver.com/p/entry/place/2043030489",
+      "mapsUrl": "https://map.naver.com/p/entry/place/2043030489",
+      "mapsEmbedUrl": "https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC%20%EC%98%81%EB%93%B1%ED%8F%AC%EB%A1%9C84%EA%B8%B8%2024-4%201%EC%B8%B5&hl=ko&z=16&output=embed",
+      "mapsProvider": "naver",
+      "sourceType": "naver",
+      "phone": "",
+      "hours": "11:00 ~ 21:00",
+      "body": [],
+      "region": {
+        "city": "서울",
+        "district": "영등포",
+        "dong": ""
+      },
+      "menuItems": [
+        {
+          "name": "수제돈까스",
+          "price": "₩9,000",
+          "recommend": true
+        },
+        {
+          "name": "치즈돈까스",
+          "price": "₩10,000",
+          "recommend": true
+        },
+        {
+          "name": "고구마치즈돈까스",
+          "price": "₩10,000"
+        },
+        {
+          "name": "생선까스",
+          "price": "₩9,000"
+        }
+      ],
+      "category": "돈까스,우동",
+      "score": "3.2",
+      "placeId": "2043030489",
+      "previewImage": "media/cover.jpg"
+    },
+    "oneul-imokase": {
+      "name": "โอนึล",
+      "location": "ชั้น 2, 26 Maebongsan-ro 2-gil, เขตมาโพ, โซล",
+      "menu": "อีโมกาเสะ (ต่อคน)",
+      "price": "40,000 วอน",
+      "tip": "",
+      "about": "ร้านเหล้าสไตล์ 'อีโมกาเสะ' (โอมากาเสะแบบคุณป้า) ย่านซังอัมดง คอร์สคนละ 40,000 วอน มีเครื่องเคียงพื้นฐาน ปลาหมึกยักษ์ลวก ฮงออซัมฮับ ปลาร็อกฟิชย่าง ปลาตุ๋น เนื้อน่องต้ม บุลโกกิ และบะหมี่กิมจิรสจัด อาหารทะเลตามฤดูกาลและเนื้อจัดเต็ม วันเสาร์รับเฉพาะลูกค้าที่จองล่วงหน้า",
+      "placeUrl": "https://map.naver.com/p/entry/place/1071416861",
+      "mapsUrl": "https://map.naver.com/p/entry/place/1071416861",
+      "mapsEmbedUrl": "https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EB%A7%A4%EB%B4%89%EC%82%B0%EB%A1%9C2%EA%B8%B8%2026%202%EC%B8%B5&hl=ko&z=16&output=embed",
+      "mapsProvider": "naver",
+      "sourceType": "naver",
+      "phone": "02-6012-9293",
+      "hours": "~ 22:00 · 토요일 예약 운영",
+      "body": [],
+      "region": {
+        "city": "서울",
+        "district": "마포",
+        "dong": ""
+      },
+      "menuItems": [
+        {
+          "name": "이모카세 (1인)",
+          "price": "₩40,000",
+          "recommend": true
+        },
+        {
+          "name": "문어숙회",
+          "price": "₩50,000"
+        },
+        {
+          "name": "홍어삼합",
+          "price": "₩70,000"
+        },
+        {
+          "name": "생선구이(우럭)",
+          "price": "₩50,000"
+        }
+      ],
+      "category": "호프,요리주점",
+      "score": "3.9",
+      "placeId": "1071416861",
+      "previewImage": "media/cover.jpg"
+    },
+    "su-donkatsu": {
+      "name": "ซูดงกัส (ชินโดริม เทคโนมาร์ท)",
+      "location": "ชั้น B1 FC030 ชินโดริมเทคโนมาร์ท, 97 Saemal-ro, เขตคูโร, โซล",
+      "menu": "เซ็ตหมูสันนอกทอด (โรสึ)",
+      "price": "9,500 วอน",
+      "tip": "",
+      "about": "ร้านคัตสึในศูนย์อาหารชั้นใต้ดินของเทคโนมาร์ท ซึ่งเชื่อมกับสถานีชินโดริม เซ็ตหมูสันนอกและสันในทอดราว 10,000 วอน มีไก่ทอดและปลาทอดด้วย เหมาะแวะกินระหว่างช้อปปิ้งหรือต่อรถไฟ",
+      "placeUrl": "https://map.naver.com/p/entry/place/35830927",
+      "mapsUrl": "https://map.naver.com/p/entry/place/35830927",
+      "mapsEmbedUrl": "https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%20%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EC%83%88%EB%A7%90%EB%A1%9C%2097%20%EC%8B%A0%EB%8F%84%EB%A6%BC%ED%85%8C%ED%81%AC%EB%85%B8%EB%A7%88%ED%8A%B8%20%EC%A7%80%ED%95%98%201%EC%B8%B5%20FC030%ED%98%B8&hl=ko&z=16&output=embed",
+      "mapsProvider": "naver",
+      "sourceType": "naver",
+      "phone": "02-2111-1140",
+      "hours": "09:30 ~ 20:00",
+      "body": [],
+      "region": {
+        "city": "서울",
+        "district": "구로",
+        "dong": ""
+      },
+      "menuItems": [
+        {
+          "name": "로스(등심)까스정식",
+          "price": "₩9,500",
+          "recommend": true
+        },
+        {
+          "name": "히레(안심)까스정식",
+          "price": "₩10,500",
+          "recommend": true
+        },
+        {
+          "name": "치킨까스정식",
+          "price": "₩9,500"
+        },
+        {
+          "name": "생선까스정식",
+          "price": "₩10,500"
+        }
+      ],
+      "category": "돈까스,우동",
+      "score": "4.4",
+      "placeId": "35830927",
+      "previewImage": "media/cover.jpg"
+    },
+    "jigang-apgujeong": {
+      "name": "จีกัง ฮันชิกดัง สาขาหลักอัปกูจอง",
+      "location": "17 Apgujeong-ro 30-gil, เขตคังนัม, โซล",
+      "menu": "หมึกผัดเผ็ดกระทะเหล็กกับเนื้อชาดลและชีสอิมชิล",
+      "price": "25,500 วอน",
+      "tip": "",
+      "about": "ร้านอาหารเกาหลีใกล้สถานีอัปกูจอง ขึ้นชื่อเรื่องหมึกสายผัดเผ็ดบนกระทะเหล็ก เมนูยอดนิยมคือนักจีบกกึมโรยเนื้อชาดลและชีสอิมชิลละลาย และโอกพเซที่มีปลาหมึก ไส้วัวฮันอู และกุ้ง รสจัดจ้าน กินกับข้าวเข้ากันมาก มีที่จอดรถฟรี",
+      "placeUrl": "https://map.naver.com/p/entry/place/1146320530",
+      "mapsUrl": "https://map.naver.com/p/entry/place/1146320530",
+      "mapsEmbedUrl": "https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%95%95%EA%B5%AC%EC%A0%95%EB%A1%9C30%EA%B8%B8%2017&hl=ko&z=16&output=embed",
+      "mapsProvider": "naver",
+      "sourceType": "naver",
+      "phone": "02-518-8848",
+      "hours": "11:00 ~ 22:00",
+      "body": [],
+      "region": {
+        "city": "서울",
+        "district": "강남",
+        "dong": ""
+      },
+      "menuItems": [
+        {
+          "name": "철판 차돌 임실치즈낙지볶음",
+          "price": "₩25,500",
+          "recommend": true
+        },
+        {
+          "name": "철판 구룡포 오곱새",
+          "price": "₩21,000",
+          "recommend": true
+        },
+        {
+          "name": "철판 임실치즈 낙지볶음",
+          "price": "₩25,500"
+        },
+        {
+          "name": "철판 차돌낙지볶음",
+          "price": "₩22,000"
+        }
+      ],
+      "category": "한식",
+      "score": "",
+      "placeId": "1146320530",
+      "previewImage": "media/cover.jpg"
     }
   },
   "restaurantFields": {
@@ -53972,7 +54197,8 @@
     "noteGuide": "ผู้ดูแลเว็บไซต์ไม่ใช่มัคคุเทศก์มืออาชีพ และไม่ได้ให้บริการไกด์แบบมืออาชีพ",
     "noteHelp": "( แต่หากมาเกาหลีครั้งแรกและต้องการความช่วยเหลือ เมื่อขอมา เราสามารถให้คำแนะนำและความช่วยเหลืออย่างง่ายได้ )",
     "noteCost": "[ ※ ค่าอาหาร ค่าเดินทาง ค่าเข้าชม และค่าใช้จ่ายส่วนตัวระหว่างเที่ยว ผู้แนะนำไม่เป็นผู้รับผิดชอบ ]",
-    "updateSpeed": "ปรับปรุงความเร็วเว็บไซต์ครั้งใหญ่ หน้าเว็บและรูปภาพโหลดเร็วขึ้นมาก"
+    "updateSpeed": "ปรับปรุงความเร็วเว็บไซต์ครั้งใหญ่ หน้าเว็บและรูปภาพโหลดเร็วขึ้นมาก",
+    "updateShops": "เพิ่มร้านอาหารใหม่ 5 ร้าน พร้อมหมวดใหม่ โอมากาเสะ ดงกัส และอาหารเกาหลี"
   },
   "travelUtils": {
     "title": "เครื่องมือท่องเที่ยว",

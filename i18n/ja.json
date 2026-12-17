@@ -33288,6 +33288,231 @@
         "district": "종로",
         "dong": ""
       }
+    },
+    "modern-dombe": {
+      "name": "モダンドムベ 空港本店",
+      "location": "済州特別自治道 済州市 1100路 3029 1階",
+      "menu": "済州コギククス（豚肉麺）",
+      "price": "13,000ウォン",
+      "tip": "",
+      "about": "済州空港近くのコギククス専門店です。自家製のそば粉麺に自家製スープと炭火焼きの豚バラをのせた済州コギククスが看板メニューで、黒豚の骨付きバラを焼いたモダンドムベ肉も人気です。無料駐車場があり、空港へ向かう途中に立ち寄りやすいお店です。",
+      "placeUrl": "https://place.map.kakao.com/1066303684",
+      "mapsUrl": "https://place.map.kakao.com/1066303684",
+      "mapsEmbedUrl": "https://maps.google.com/maps?q=%EC%A0%9C%EC%A3%BC%20%EC%A0%9C%EC%A3%BC%EC%8B%9C%201100%EB%A1%9C%203029%201%EC%B8%B5&hl=ko&z=16&output=embed",
+      "mapsProvider": "kakao",
+      "sourceType": "kakao",
+      "phone": "064-711-1693",
+      "hours": "매일 10:00 ~ 17:00",
+      "body": [],
+      "region": {
+        "city": "제주",
+        "district": "제주",
+        "dong": ""
+      },
+      "menuItems": [
+        {
+          "name": "제주고기국수",
+          "price": "₩13,000",
+          "recommend": true
+        },
+        {
+          "name": "제주비빔고기국수",
+          "price": "₩15,000",
+          "recommend": true
+        },
+        {
+          "name": "제주유지름(들기름)골동면",
+          "price": "₩13,000",
+          "recommend": true
+        },
+        {
+          "name": "모던돔베고기",
+          "price": "₩39,000"
+        }
+      ],
+      "category": "한식",
+      "score": "4.7",
+      "placeId": "1066303684",
+      "previewImage": "media/cover.jpg"
+    },
+    "singil-donkatsu": {
+      "name": "トンカス専門店（新吉洞）",
+      "location": "ソウル 永登浦区 永登浦路84ギル 24-4 1階",
+      "menu": "手作りトンカス",
+      "price": "9,000ウォン",
+      "tip": "",
+      "about": "新吉駅近くの手作り洋食トンカスの店です。厚切りの国産豚肉を薄い衣で揚げた手作りトンカスに、果物と韓方材料を使ったソースが特徴で、チーズトンカス、さつまいもチーズトンカス、白身魚フライもあります。1万ウォン前後でしっかり食べられます。",
+      "placeUrl": "https://map.naver.com/p/entry/place/2043030489",
+      "mapsUrl": "https://map.naver.com/p/entry/place/2043030489",
+      "mapsEmbedUrl": "https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC%20%EC%98%81%EB%93%B1%ED%8F%AC%EB%A1%9C84%EA%B8%B8%2024-4%201%EC%B8%B5&hl=ko&z=16&output=embed",
+      "mapsProvider": "naver",
+      "sourceType": "naver",
+      "phone": "",
+      "hours": "11:00 ~ 21:00",
+      "body": [],
+      "region": {
+        "city": "서울",
+        "district": "영등포",
+        "dong": ""
+      },
+      "menuItems": [
+        {
+          "name": "수제돈까스",
+          "price": "₩9,000",
+          "recommend": true
+        },
+        {
+          "name": "치즈돈까스",
+          "price": "₩10,000",
+          "recommend": true
+        },
+        {
+          "name": "고구마치즈돈까스",
+          "price": "₩10,000"
+        },
+        {
+          "name": "생선까스",
+          "price": "₩9,000"
+        }
+      ],
+      "category": "돈까스,우동",
+      "score": "3.2",
+      "placeId": "2043030489",
+      "previewImage": "media/cover.jpg"
+    },
+    "oneul-imokase": {
+      "name": "オヌル（今日）",
+      "location": "ソウル 麻浦区 梅峰山路2ギル 26 2階",
+      "menu": "イモカセ（1人）",
+      "price": "40,000ウォン",
+      "tip": "",
+      "about": "上岩洞にある韓国式「イモカセ（おばちゃんのおまかせ）」の居酒屋です。1人4万ウォンのコースで、基本のおかずにタコの湯引き、ホンオ三合、メバルの焼き魚、魚の煮付け、牛すね肉のスユク、プルコギ、ピリ辛キムチ麺まで、旬の海鮮と肉がたっぷり出てきます。土曜日は予約制なので事前に確認してください。",
+      "placeUrl": "https://map.naver.com/p/entry/place/1071416861",
+      "mapsUrl": "https://map.naver.com/p/entry/place/1071416861",
+      "mapsEmbedUrl": "https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EB%A7%A4%EB%B4%89%EC%82%B0%EB%A1%9C2%EA%B8%B8%2026%202%EC%B8%B5&hl=ko&z=16&output=embed",
+      "mapsProvider": "naver",
+      "sourceType": "naver",
+      "phone": "02-6012-9293",
+      "hours": "~ 22:00 · 토요일 예약 운영",
+      "body": [],
+      "region": {
+        "city": "서울",
+        "district": "마포",
+        "dong": ""
+      },
+      "menuItems": [
+        {
+          "name": "이모카세 (1인)",
+          "price": "₩40,000",
+          "recommend": true
+        },
+        {
+          "name": "문어숙회",
+          "price": "₩50,000"
+        },
+        {
+          "name": "홍어삼합",
+          "price": "₩70,000"
+        },
+        {
+          "name": "생선구이(우럭)",
+          "price": "₩50,000"
+        }
+      ],
+      "category": "호프,요리주점",
+      "score": "3.9",
+      "placeId": "1071416861",
+      "previewImage": "media/cover.jpg"
+    },
+    "su-donkatsu": {
+      "name": "スドンカツ（新道林テクノマート）",
+      "location": "ソウル 九老区 セマル路 97 新道林テクノマート 地下1階 FC030号",
+      "menu": "ロースカツ定食",
+      "price": "9,500ウォン",
+      "tip": "",
+      "about": "新道林駅直結のテクノマート地下フードコートにあるとんかつ店です。ロース・ヒレカツ定食が1万ウォン前後で、チキンカツや白身魚フライもあり、買い物や乗り換えの合間に手軽に食べられます。",
+      "placeUrl": "https://map.naver.com/p/entry/place/35830927",
+      "mapsUrl": "https://map.naver.com/p/entry/place/35830927",
+      "mapsEmbedUrl": "https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%20%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EC%83%88%EB%A7%90%EB%A1%9C%2097%20%EC%8B%A0%EB%8F%84%EB%A6%BC%ED%85%8C%ED%81%AC%EB%85%B8%EB%A7%88%ED%8A%B8%20%EC%A7%80%ED%95%98%201%EC%B8%B5%20FC030%ED%98%B8&hl=ko&z=16&output=embed",
+      "mapsProvider": "naver",
+      "sourceType": "naver",
+      "phone": "02-2111-1140",
+      "hours": "09:30 ~ 20:00",
+      "body": [],
+      "region": {
+        "city": "서울",
+        "district": "구로",
+        "dong": ""
+      },
+      "menuItems": [
+        {
+          "name": "로스(등심)까스정식",
+          "price": "₩9,500",
+          "recommend": true
+        },
+        {
+          "name": "히레(안심)까스정식",
+          "price": "₩10,500",
+          "recommend": true
+        },
+        {
+          "name": "치킨까스정식",
+          "price": "₩9,500"
+        },
+        {
+          "name": "생선까스정식",
+          "price": "₩10,500"
+        }
+      ],
+      "category": "돈까스,우동",
+      "score": "4.4",
+      "placeId": "35830927",
+      "previewImage": "media/cover.jpg"
+    },
+    "jigang-apgujeong": {
+      "name": "チガン韓食堂 狎鴎亭本店",
+      "location": "ソウル 江南区 狎鴎亭路30ギル 17",
+      "menu": "鉄板チャドル・イムシルチーズのタコ炒め",
+      "price": "25,500ウォン",
+      "tip": "",
+      "about": "狎鴎亭駅近くの韓国料理店で、鉄板で炒めるタコ料理が看板です。牛バラ肉とイムシルチーズをのせたチーズナクチポックム、イカ・韓牛ホルモン・エビを炒めたオゴプセが人気で、ピリ辛の味付けはご飯によく合います。無料駐車場あり。",
+      "placeUrl": "https://map.naver.com/p/entry/place/1146320530",
+      "mapsUrl": "https://map.naver.com/p/entry/place/1146320530",
+      "mapsEmbedUrl": "https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%95%95%EA%B5%AC%EC%A0%95%EB%A1%9C30%EA%B8%B8%2017&hl=ko&z=16&output=embed",
+      "mapsProvider": "naver",
+      "sourceType": "naver",
+      "phone": "02-518-8848",
+      "hours": "11:00 ~ 22:00",
+      "body": [],
+      "region": {
+        "city": "서울",
+        "district": "강남",
+        "dong": ""
+      },
+      "menuItems": [
+        {
+          "name": "철판 차돌 임실치즈낙지볶음",
+          "price": "₩25,500",
+          "recommend": true
+        },
+        {
+          "name": "철판 구룡포 오곱새",
+          "price": "₩21,000",
+          "recommend": true
+        },
+        {
+          "name": "철판 임실치즈 낙지볶음",
+          "price": "₩25,500"
+        },
+        {
+          "name": "철판 차돌낙지볶음",
+          "price": "₩22,000"
+        }
+      ],
+      "category": "한식",
+      "score": "",
+      "placeId": "1146320530",
+      "previewImage": "media/cover.jpg"
     }
   },
   "restaurantFields": {
@@ -53936,7 +54161,8 @@
     "noteGuide": "サイト運営者はプロのガイドではなく、専門的な案内は行っておりません。",
     "noteHelp": "( ただし、初めて韓国を訪れて助けが必要な方に限り、ご依頼があれば簡単な案内とお手伝いができます。 )",
     "noteCost": "[ ※ 観光中の食事・交通・入場料など、個人の経費は案内者が負担しません。 ]",
-    "updateSpeed": "サイトを大幅に高速化しました。ページや写真がずっと速く表示されます。"
+    "updateSpeed": "サイトを大幅に高速化しました。ページや写真がずっと速く表示されます。",
+    "updateShops": "新しいお店を5軒追加し、おまかせ・とんかつ・韓国料理のカテゴリを新設しました。"
   },
   "travelUtils": {
     "title": "旅行ツール",

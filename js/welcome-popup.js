@@ -191,6 +191,7 @@
       "      </div>" +
       '      <ul class="welcome-popup__list">' +
       '        <li data-i18n="welcome.updateSpeed">사이트 속도를 크게 개선했습니다. 페이지와 사진이 훨씬 빨리 열립니다.</li>' +
+      '        <li data-i18n="welcome.updateShops">새 맛집 5곳을 추가하고, 오마카세·돈까스·한식 분류를 새로 만들었습니다.</li>' +
       "      </ul>" +
       '      <h3 class="welcome-popup__h" data-i18n="welcome.notesTitle">안내</h3>' +
       '      <ul class="welcome-popup__notes">' +
