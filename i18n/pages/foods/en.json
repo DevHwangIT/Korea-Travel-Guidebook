@@ -582,6 +582,11 @@
       "title": "Omakase",
       "desc": "Chef's-choice tasting course",
       "about": "Omakase is Japanese for 'I leave it to you' — a course the chef builds from the day's best ingredients. In Korea you'll find sushi omakase as well as hanwoo beef and Korean-style versions; most need a reservation."
+    },
+    "donkatsu": {
+      "title": "Donkatsu",
+      "desc": "Crispy breaded pork cutlet",
+      "about": "Donkatsu is pork coated in breadcrumbs and deep-fried. In Korea you'll find both thick Japanese-style katsu and the classic Korean 'gyeongyangsik' version — a big, thin cutlet smothered in sauce. A filling meal with rice."
     }
   },
   "restaurants": {

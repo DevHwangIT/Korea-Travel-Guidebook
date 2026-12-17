@@ -2224,6 +2224,11 @@
       "title": "Omakase",
       "desc": "Thực đơn do đầu bếp chọn",
       "about": "Omakase trong tiếng Nhật nghĩa là 'xin giao cho đầu bếp' — một set món đầu bếp chuẩn bị từ nguyên liệu ngon nhất trong ngày. Ở Hàn Quốc có omakase sushi, bò hanwoo và cả món Hàn; phần lớn cần đặt chỗ trước."
+    },
+    "donkatsu": {
+      "title": "Donkatsu",
+      "desc": "Thịt heo chiên xù giòn",
+      "about": "Donkatsu là thịt heo tẩm bột chiên xù rồi chiên giòn. Ở Hàn Quốc có cả katsu kiểu Nhật miếng dày và kiểu Hàn 'gyeongyangsik' — miếng to, mỏng, rưới nhiều sốt. Ăn kèm cơm rất no."
     }
   },
   "restaurants": {

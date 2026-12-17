@@ -160,6 +160,15 @@ window.FOOD_RECOMMEND_CATALOG = [
     "titleKey": "dishes.dolsotbap.title"
   },
   {
+    "id": "donkatsu",
+    "href": "../foods/meals/donkatsu/index.html",
+    "kind": "meal",
+    "tags": [
+      "hearty"
+    ],
+    "titleKey": "dishes.donkatsu.title"
+  },
+  {
     "id": "galbijjim",
     "href": "../foods/meals/galbijjim/index.html",
     "kind": "meal",
