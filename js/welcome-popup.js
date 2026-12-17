@@ -201,7 +201,6 @@
       "        <li>" +
       '          <span data-i18n="welcome.noteGuide">사이트 운영자는 전문 가이드가 아니라, 전문적인 안내는 받지않고 있습니다.</span>' +
       '          <span class="welcome-popup__paren" data-i18n="welcome.noteHelp">( 다만, 한국을 처음 방문하셔서 도움이 필요한 분에 한해 요청하실 경우 간단한 안내와 도움을 드릴 수 있습니다. )</span>' +
-      '          <span class="welcome-popup__bracket" data-i18n="welcome.noteCost">[ ※ 관광 중 발생하는 식사, 교통, 입장료 등의 개인적인 경비는 안내자가 부담하지 않습니다. ]</span>' +
       "        </li>" +
       "      </ul>" +
       "    </section>" +
