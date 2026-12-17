@@ -577,6 +577,11 @@
       "title": "Hoetjip (sashimi restaurant)",
       "desc": "Fresh raw fish and seafood houses",
       "about": "A hoetjip serves the day’s catch as hoe (Korean sashimi) and seafood. Markets and coastal spots are traveler favorites."
+    },
+    "omakase": {
+      "title": "おまかせ",
+      "desc": "料理人におまかせのコース",
+      "about": "「おまかせ」は、その日の良い食材でシェフが組み立てるコース料理です。韓国では寿司を中心に、韓牛や韓国料理のおまかせもあり、多くは予約制です。"
     }
   },
   "restaurants": {

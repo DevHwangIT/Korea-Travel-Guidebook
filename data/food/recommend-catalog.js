@@ -550,6 +550,15 @@ window.FOOD_RECOMMEND_CATALOG = [
     "titleKey": "dishes.nakji.title"
   },
   {
+    "id": "omakase",
+    "href": "../foods/meals/omakase/index.html",
+    "kind": "meal",
+    "tags": [
+      "hearty"
+    ],
+    "titleKey": "dishes.omakase.title"
+  },
+  {
     "id": "samgyeopsal",
     "href": "../foods/meals/samgyeopsal/index.html",
     "kind": "meal",

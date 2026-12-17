@@ -2205,6 +2205,11 @@
       "title": "Hoetjip (sashimi restaurant)",
       "desc": "Fresh raw fish and seafood houses",
       "about": "A hoetjip serves the day’s catch as hoe (Korean sashimi) and seafood. Markets and coastal spots are traveler favorites."
+    },
+    "omakase": {
+      "title": "おまかせ",
+      "desc": "料理人におまかせのコース",
+      "about": "「おまかせ」は、その日の良い食材でシェフが組み立てるコース料理です。韓国では寿司を中心に、韓牛や韓国料理のおまかせもあり、多くは予約制です。"
     }
   },
   "restaurants": {
@@ -53914,15 +53919,14 @@
     "close": "閉じる",
     "updatesTitle": "最近の更新",
     "updatedLabel": "最終更新日",
-    "updatePartner": "提携店を追加しました。",
-    "updatePrep": "旅行準備のヒントを拡充し、既存の内容も修正しました。",
     "notesTitle": "ご案内",
     "notePhotos": "お店の写真は著作権のため、直接共有いただいた場合のみ掲載します。",
     "noteHotels": "おすすめホテルは現時点では予定がありません。必要になれば追加します。",
     "noteTips": "行ってよかったお店は、ページ下部のメールまたは LINE で教えてください。",
     "noteGuide": "サイト運営者はプロのガイドではなく、専門的な案内は行っておりません。",
     "noteHelp": "( ただし、初めて韓国を訪れて助けが必要な方に限り、ご依頼があれば簡単な案内とお手伝いができます。 )",
-    "noteCost": "[ ※ 観光中の食事・交通・入場料など、個人の経費は案内者が負担しません。 ]"
+    "noteCost": "[ ※ 観光中の食事・交通・入場料など、個人の経費は案内者が負担しません。 ]",
+    "updateSpeed": "サイトを大幅に高速化しました。ページや写真がずっと速く表示されます。"
   },
   "travelUtils": {
     "title": "旅行ツール",

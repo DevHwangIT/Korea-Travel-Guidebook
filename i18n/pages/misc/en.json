@@ -31,15 +31,14 @@
     "close": "Close",
     "updatesTitle": "Latest updates",
     "updatedLabel": "Last updated",
-    "updatePartner": "Added partner shops.",
-    "updatePrep": "Expanded and revised the travel-prep tips.",
     "notesTitle": "Notes",
     "notePhotos": "Restaurant photos go up only when someone shares them with us, because of copyright.",
     "noteHotels": "Hotel picks are not planned yet. We may add them later if needed.",
     "noteTips": "Know a restaurant worth trying? Email or LINE us from the bottom of the home page.",
     "noteGuide": "The site operator is not a professional guide and does not provide professional guided tours.",
     "noteHelp": "( However, first-time visitors to Korea who need help may request simple directions and assistance. )",
-    "noteCost": "[ ※ Personal costs during sightseeing—meals, transport, admission, and the like—are not covered by the guide. ]"
+    "noteCost": "[ ※ Personal costs during sightseeing—meals, transport, admission, and the like—are not covered by the guide. ]",
+    "updateSpeed": "The site is now much faster — pages and photos load far more quickly."
   },
   "travelUtils": {
     "title": "Travel tools",

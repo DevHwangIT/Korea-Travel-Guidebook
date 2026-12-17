@@ -7,7 +7,7 @@
 (function () {
   var STORAGE_KEY = "korea-guide-welcome-hide-date";
   var DIALOG_ID = "guide-welcome-dialog";
-  var UPDATED_ISO = "2026-09-29";
+  var UPDATED_ISO = "2026-12-17";
   var DATE_LOCALES = {
     ko: "ko-KR",
     en: "en-US",
@@ -187,11 +187,10 @@
       '    <section class="welcome-popup__news" aria-labelledby="guide-welcome-updates">' +
       '      <div class="welcome-popup__news-head">' +
       '        <h3 id="guide-welcome-updates" class="welcome-popup__h" data-i18n="welcome.updatesTitle">최근 수정</h3>' +
-      '        <p class="welcome-popup__updated"><span data-i18n="welcome.updatedLabel">마지막 수정일</span> <time datetime="2026-09-29" data-welcome-updated>2026. 9. 29.</time></p>' +
+      '        <p class="welcome-popup__updated"><span data-i18n="welcome.updatedLabel">마지막 수정일</span> <time datetime="2026-12-17" data-welcome-updated>2026. 12. 17.</time></p>' +
       "      </div>" +
       '      <ul class="welcome-popup__list">' +
-      '        <li data-i18n="welcome.updatePartner">제휴 가게를 추가했습니다.</li>' +
-      '        <li data-i18n="welcome.updatePrep">여행 준비 팁을 보강하고, 기존 내용도 고쳤습니다.</li>' +
+      '        <li data-i18n="welcome.updateSpeed">사이트 속도를 크게 개선했습니다. 페이지와 사진이 훨씬 빨리 열립니다.</li>' +
       "      </ul>" +
       '      <h3 class="welcome-popup__h" data-i18n="welcome.notesTitle">안내</h3>' +
       '      <ul class="welcome-popup__notes">' +

@@ -2219,6 +2219,11 @@
       "title": "횟집",
       "desc": "신선한 회와 해물을 즐기는 집",
       "about": "횟집은 그날 들어온 생선회와 해물을 내는 곳입니다. 시장 안 가게부터 코스 요리까지 여행 중 해산물을 먹기 좋습니다."
+    },
+    "omakase": {
+      "title": "Omakase",
+      "desc": "Thực đơn do đầu bếp chọn",
+      "about": "Omakase trong tiếng Nhật nghĩa là 'xin giao cho đầu bếp' — một set món đầu bếp chuẩn bị từ nguyên liệu ngon nhất trong ngày. Ở Hàn Quốc có omakase sushi, bò hanwoo và cả món Hàn; phần lớn cần đặt chỗ trước."
     }
   },
   "restaurants": {
@@ -53925,15 +53930,14 @@
     "close": "Đóng",
     "updatesTitle": "Cập nhật gần đây",
     "updatedLabel": "Sửa lần cuối",
-    "updatePartner": "Đã thêm cửa hàng đối tác.",
-    "updatePrep": "Bổ sung và chỉnh sửa mẹo chuẩn bị chuyến đi.",
     "notesTitle": "Lưu ý",
     "notePhotos": "Ảnh nhà hàng chỉ đăng khi được chia sẻ trực tiếp, vì lý do bản quyền.",
     "noteHotels": "Chưa có kế hoạch thêm khách sạn gợi ý. Nếu cần sẽ bổ sung sau.",
     "noteTips": "Biết quán đáng thử thì gửi email hoặc LINE ở cuối trang chủ.",
     "noteGuide": "Người vận hành trang không phải hướng dẫn viên chuyên nghiệp và không nhận hướng dẫn chuyên nghiệp.",
     "noteHelp": "( Tuy nhiên, nếu bạn lần đầu tới Hàn Quốc và cần giúp, khi yêu cầu chúng tôi có thể hướng dẫn và hỗ trợ đơn giản. )",
-    "noteCost": "[ ※ Chi phí cá nhân khi đi chơi—ăn uống, đi lại, vé vào cửa, v.v.—người hướng dẫn không đài thọ. ]"
+    "noteCost": "[ ※ Chi phí cá nhân khi đi chơi—ăn uống, đi lại, vé vào cửa, v.v.—người hướng dẫn không đài thọ. ]",
+    "updateSpeed": "Trang web đã nhanh hơn nhiều — trang và ảnh tải nhanh hơn hẳn."
   },
   "travelUtils": {
     "title": "Công cụ du lịch",
