@@ -269,6 +269,15 @@ window.FOOD_RECOMMEND_CATALOG = [
     "titleKey": "dishes.hamburger.title"
   },
   {
+    "id": "hansik",
+    "href": "../foods/meals/hansik/index.html",
+    "kind": "meal",
+    "tags": [
+      "hearty"
+    ],
+    "titleKey": "dishes.hansik.title"
+  },
+  {
     "id": "hoetjip",
     "href": "../foods/meals/hoetjip/index.html",
     "kind": "meal",

@@ -587,6 +587,11 @@
       "title": "Donkatsu",
       "desc": "Crispy breaded pork cutlet",
       "about": "Donkatsu is pork coated in breadcrumbs and deep-fried. In Korea you'll find both thick Japanese-style katsu and the classic Korean 'gyeongyangsik' version — a big, thin cutlet smothered in sauce. A filling meal with rice."
+    },
+    "hansik": {
+      "title": "Korean dining (Hansik)",
+      "desc": "Refined Korean set meals and courses",
+      "about": "Hansik restaurants serve rice, soup and banchan side dishes made with seasonal ingredients — from traditional hanjeongsik spreads to modern Korean tasting courses. A good pick when you want a proper Korean meal on your trip."
     }
   },
   "restaurants": {
