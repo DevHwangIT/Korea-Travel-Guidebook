@@ -801,7 +801,7 @@ def insert_before_card_grid_close(html: str, card_html: str) -> str:
 def remove_card_referencing(html: str, href_fragment: str) -> str:
     """Remove an <article class="card"> that links to href_fragment."""
     pattern = re.compile(
-        r'\s*<article class="card">\s*'
+        r'\s*<article class="card"[^>]*>\s*'
         r'(?:(?!</article>).)*?'
         + re.escape(href_fragment)
         + r'(?:(?!</article>).)*?'

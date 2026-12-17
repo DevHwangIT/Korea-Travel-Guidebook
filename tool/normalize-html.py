@@ -121,6 +121,7 @@ def find_image(text: str, rel: str, origin: str) -> str:
 
 
 def add_seo(text: str, rel: str, origin: str) -> str:
+    esc = lambda v: html.escape(v, quote=True)  # noqa: E731
     head_end = text.find("</head>")
     if head_end < 0 or REDIRECT_RE.search(text[:head_end]):
         return text
@@ -132,7 +133,25 @@ def add_seo(text: str, rel: str, origin: str) -> str:
     url = page_url(origin, rel)
     desc = clip(find_description(text))
     image = find_image(text, rel, origin)
-    esc = lambda v: html.escape(v, quote=True)  # noqa: E731
+
+    # Pages moved or renamed by the CMS keep their old absolute URLs: fix them.
+    origin_re = re.escape(origin)
+    def _fix(m):
+        return m.group(1) + esc(url) + m.group(3)
+    for pat in (
+        r'(<link rel="canonical" href=")(' + origin_re + r'/[^"]*)(">)',
+        r'(<meta property="og:url" content=")(' + origin_re + r'/[^"?#]*)(">)',
+    ):
+        head = re.sub(pat, lambda m: _fix(m) if m.group(2) != url else m.group(0), head)
+    old_img = re.search(r'<meta property="og:image" content="(' + origin_re + r'/pages/[^"]*)">', head)
+    if old_img and not (ROOT / old_img.group(1)[len(origin) + 1 :]).is_file():
+        head = head.replace(old_img.group(0), f'<meta property="og:image" content="{esc(image)}">')
+    # A page created before its photo existed got the site default; use the photo now.
+    default_img = f'<meta property="og:image" content="{origin}/{DEFAULT_OG_IMAGE}">'
+    if default_img in head and not image.endswith(DEFAULT_OG_IMAGE) and 'data-seo-image' not in text[:600]:
+        head = head.replace(default_img, f'<meta property="og:image" content="{esc(image)}">')
+    text = head + text[head_end:]
+    head_end = len(head)
 
     tags = []
     if 'rel="canonical"' not in head:
