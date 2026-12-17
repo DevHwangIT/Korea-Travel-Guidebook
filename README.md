@@ -65,14 +65,17 @@ Korea-Travel-Guidebook/
 
 ## 번역
 
-1. `i18n/ko.json` · `en.json` · `ja.json` 수정  
-2. `python i18n/build-bundle.py` 실행 → `i18n/messages.js` 갱신  
+1. `i18n/common/{lang}.json` · `i18n/pages/{그룹}/{lang}.json` 수정 (또는 CMS)  
+2. `python i18n/build-bundle.py` 실행 → `i18n/dist/{lang}/*.js` + 로더 `i18n/messages.js` 갱신  
 
-로컬에서 `file://`로도 번들 로드가 됩니다. JSON fetch가 필요하면 `npx serve .` 권장.
+페이지는 방문자 언어 1개의 `core.js`(약 100KB)와 그 페이지에 필요한 묶음(명소·가게 등)만 받습니다.
+예전에는 8개 언어 전체(약 32MB)를 모든 페이지가 받았습니다. 구조와 규칙은 `i18n/README-locales.md` 참고.
+로컬에서 `file://`로도 동작합니다.
 
 ## 캐시 버스팅 (CSS/JS 강제 갱신)
 
 `tool/update-version.bat` 실행하면 됩니다. (버전을 `YYYYMMDDHHMMSS`로 올리고 모든 HTML의 `?v=`에 반영)
+같이 실행되는 것: 먹거리 카탈로그 재생성 → `tool/normalize-html.py`(SEO 태그·이미지 lazy 로딩·언어 버튼 정리) → `?v=` 반영 → `sitemap.xml` 재생성.
 
 수동으로 할 때:
 
@@ -135,7 +138,8 @@ Korea-Travel-Guidebook/
 | `tool/update-version.bat` | 먹거리 추천 카탈로그 갱신 + 캐시 버전 bump + HTML `?v=` 일괄 적용 |
 | `tool/content-admin.bat` | 로컬 콘텐츠 관리 UI (음식·가게 CRUD) |
 | `tool/build-food-recommend-catalog.py` | 먹거리 퀴즈 카탈로그 생성 |
-| `tool/generate-sitemap.py` | 공개 URL sitemap.xml 재생성 |
+| `tool/generate-sitemap.py` | 공개 URL sitemap.xml 재생성 (update-version 때 자동) |
+| `tool/normalize-html.py` | 전 페이지 canonical·description·OG 태그, 이미지 lazy 로딩, 레거시 언어 버튼 정리 (버전 bump 때 자동, 반복 실행 안전) |
 | `i18n/build-bundle.py` | 언어 JSON → messages.js |
 | `js/cache-version.js` | 에셋 캐시 버전 (단일 소스) |
 | `js/site-config.js` | 사이트 origin · SEO 기본값 (`TOUR_API_KEY`는 추후용 예약) |
@@ -147,7 +151,16 @@ Korea-Travel-Guidebook/
 | `js/places-map.js` | 명소 전체 화면 한반도 지도 |
 | `js/ads.js` | AdSense 로더 (클라이언트 설정 시) |
 | `js/buy-hub.js` | 쇼핑/놀거리 허브 뷰 전환 |
-| `js/metro-map.js` / `js/map-zoom.js` | 레거시(현 HTML 미연결) — 도식 노선도용 |
+
+## 이미지
+
+- CMS 업로드·가게 스크래핑 사진은 저장할 때 자동으로 웹용으로 줄입니다 (긴 변 1600px, JPEG 품질 82, 위치정보 등 메타데이터 제거). `pip install Pillow` 필요 — 없으면 원본 그대로 저장.
+- `.jpg` 이름이면 항상 실제 JPEG로 저장합니다 (예전엔 PNG를 `.jpg` 이름으로 저장해 2~3MB씩 나갔음).
+- 메뉴 타일·푸터·커버는 같은 그림의 `.jpg` 사본을 페이지가 씁니다. 원본 `.png`는 SNS 미리보기(og:image)용으로 남겨 둡니다.
+
+## 배포 제외 (`_config.yml`)
+
+GitHub Pages(Jekyll)가 `tool/`, `templates/`, `components/`, i18n 원본 JSON 등 방문자가 쓰지 않는 파일을 배포하지 않도록 `_config.yml`에 `exclude`가 있습니다. 공개 페이지가 새로 읽어야 하는 파일을 이 폴더들에 두지 마세요.
 
 ## 페이지·미디어 경로 규칙 (캐논)
 

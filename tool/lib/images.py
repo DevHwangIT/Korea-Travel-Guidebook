@@ -687,13 +687,67 @@ def validate_upload(filename: str, data: bytes) -> str:
     return fmt
 
 
+WEB_MAX_SIDE = 1600
+WEB_JPEG_QUALITY = 82
+
+
+def optimize_for_web(data: bytes, dest: Path) -> tuple[bytes, str]:
+    """Shrink a photo for the public site (needs Pillow; otherwise unchanged).
+
+    - .jpg/.jpeg targets are always written as real JPEG (PNG/WebP uploads are
+      converted, so the file matches its name), EXIF rotation applied,
+      longest side ≤ 1600px, quality 82, metadata (GPS etc.) dropped.
+    - .png targets stay PNG, only resized.
+    Returns (bytes, note). Keeps the original when it is already smaller.
+    """
+    import io
+
+    try:
+        from PIL import Image, ImageOps
+    except ImportError:
+        return data, ""
+    try:
+        im = Image.open(io.BytesIO(data))
+        icc = im.info.get("icc_profile")
+        im = ImageOps.exif_transpose(im)
+        if max(im.size) > WEB_MAX_SIDE:
+            im.thumbnail((WEB_MAX_SIDE, WEB_MAX_SIDE), Image.LANCZOS)
+        out = io.BytesIO()
+        ext = dest.suffix.lower()
+        if ext in (".jpg", ".jpeg"):
+            if im.mode in ("RGBA", "LA", "P"):
+                im = im.convert("RGBA")
+                bg = Image.new("RGB", im.size, (255, 255, 255))
+                bg.paste(im, mask=im.split()[-1])
+                im = bg
+            elif im.mode != "RGB":
+                im = im.convert("RGB")
+            kw = {"quality": WEB_JPEG_QUALITY, "optimize": True, "progressive": True}
+            if icc:
+                kw["icc_profile"] = icc
+            im.save(out, "JPEG", **kw)
+        elif ext == ".png":
+            im.save(out, "PNG", optimize=True)
+        else:
+            return data, ""
+        new = out.getvalue()
+        if len(new) >= len(data) and data[:2] == b"\xff\xd8":
+            return data, ""
+        return new, f"웹용 최적화: {len(data) // 1024}KB → {len(new) // 1024}KB ({im.size[0]}×{im.size[1]})"
+    except Exception as exc:  # noqa: BLE001
+        return data, f"최적화 생략: {exc}"
+
+
 def save_image_bytes(dest: Path, data: bytes, *, filename: str = "") -> list[str]:
     """Save upload to canonical dest (.jpg). Returns note lines."""
     fmt = validate_upload(filename, data)
     dest.parent.mkdir(parents=True, exist_ok=True)
+    data, opt_note = optimize_for_web(data, dest)
     dest.write_bytes(data)
     notes = [f"이미지 저장: {rel_posix(dest)} ({len(data)} bytes)"]
-    if fmt != "jpeg":
+    if opt_note:
+        notes.append(opt_note)
+    elif fmt != "jpeg":
         notes.append(
             f"원본은 {fmt.upper()}입니다. HTML이 기대하는 이름(.jpg)으로 저장했습니다."
         )

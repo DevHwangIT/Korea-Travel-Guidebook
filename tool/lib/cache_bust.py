@@ -264,6 +264,26 @@ def new_asset_version() -> str:
     return datetime.now().strftime("%Y%m%d%H%M%S")
 
 
+def _normalize_html() -> None:
+    """Run tool/normalize-html.py (SEO tags, lazy images, lang switch) before ?v=.
+
+    New pages made by the CMS get the same treatment as existing ones.
+    Never blocks a version bump.
+    """
+    try:
+        import importlib.util
+
+        script = ROOT / "tool" / "normalize-html.py"
+        if not script.is_file():
+            return
+        spec = importlib.util.spec_from_file_location("normalize_html", script)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        mod.main([])
+    except Exception as exc:  # noqa: BLE001
+        print(f"normalize-html skipped: {exc}")
+
+
 def bump_asset_version(root: Path | None = None) -> dict:
     """Write a fresh SITE_ASSET_VERSION and apply ?v= to all HTML.
 
@@ -279,6 +299,7 @@ def bump_asset_version(root: Path | None = None) -> dict:
         old = read_version()
     except SystemExit:
         pass
+    _normalize_html()
     version = new_asset_version()
     # Avoid colliding with a bump in the same second
     if old == version:

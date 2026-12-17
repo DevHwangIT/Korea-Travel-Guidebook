@@ -2,3 +2,7 @@
 # Preferred when env is set (no pip needed for these): DEEPL_API_KEY,
 # GOOGLE_TRANSLATE_API_KEY, or OPENAI_API_KEY.
 deep-translator>=1.11.4
+
+# Optional — CMS uploads / scraped photos are resized + recompressed for the web
+# (longest side 1600px, JPEG q82). Without it images are saved as uploaded.
+Pillow>=10

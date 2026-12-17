@@ -478,9 +478,30 @@
   }
 
   function lookupRestaurant(slug, lang) {
-    var root = lookupRoot(lang) || lookupRoot("ko");
+    var rootLang = lookupRoot(lang) ? lang : "ko";
+    var root = lookupRoot(rootLang);
     if (!root || !root.restaurants) return null;
-    return root.restaurants[slug] || null;
+    var rec = root.restaurants[slug] || null;
+    // i18n/dist bundles bake the en/ko fallback into every field; restore this
+    // language's own values so empty rows stay hidden exactly as before.
+    var raw = window.__I18N_RAW__ && window.__I18N_RAW__[rootLang];
+    var own = raw && raw.restaurants;
+    if (rec && own && Object.prototype.hasOwnProperty.call(own, slug)) {
+      var o = own[slug];
+      if (o === null) return null;
+      var copy = {};
+      var k;
+      for (k in rec) {
+        if (Object.prototype.hasOwnProperty.call(rec, k)) copy[k] = rec[k];
+      }
+      for (k in o) {
+        if (!Object.prototype.hasOwnProperty.call(o, k)) continue;
+        if (o[k] === null) delete copy[k];
+        else copy[k] = o[k];
+      }
+      return copy;
+    }
+    return rec;
   }
 
   function syncShopPlaceVisual(lang) {

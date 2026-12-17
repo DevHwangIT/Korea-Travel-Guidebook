@@ -212,3 +212,98 @@ def count_leaf_keys(obj: Any) -> int:
     if isinstance(obj, list):
         return sum(count_leaf_keys(v) for v in obj)
     return 1
+
+
+# ---------------------------------------------------------------------------
+# Runtime bundle split (build-bundle.py → i18n/dist/{lang}/{part}.js)
+#
+# Each language ships as one small "core" file plus a few heavy "parts".
+# A page loads core + the parts its URL path needs (PATH_PARTS below), so the
+# home page no longer downloads every language and every restaurant/place.
+# Anything a page needs but did not preload is fetched on demand by js/i18n.js.
+# ---------------------------------------------------------------------------
+
+# Heavy top-level keys shipped as separate files (everything else → core).
+SPLIT_KEYS: tuple[str, ...] = (
+    "places",
+    "restaurants",
+    "souvenir",
+    "beforeTrip",
+    "convenience",
+    "travelCourses",
+    "tips",
+    "fun",
+    "shopping",
+)
+
+# URL path fragment → parts preloaded on matching pages (matched with indexOf,
+# so it works on the custom domain, GitHub Pages sub-path, localhost and file://).
+PATH_PARTS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("/pages/foods/", ("restaurants",)),
+    ("/pages/transportation/", ("places",)),
+    ("/pages/travel-courses/", ("travelCourses", "places")),
+    ("/pages/souvenir/", ("souvenir",)),
+    ("/pages/buy/", ("souvenir", "fun")),
+    ("/pages/fun/", ("fun",)),
+    ("/pages/convenience-store/", ("convenience",)),
+    ("/pages/before-trip/", ("beforeTrip", "tips", "shopping")),
+)
+
+
+def fallback_chain(lang: str) -> list[str]:
+    """Same order as js/i18n.js fallbackLangs(): lang → (zh) → en → ko."""
+    chain = [lang]
+    if lang == "zh-Hant":
+        chain.append("zh")
+    if lang != "en":
+        chain.append("en")
+    if lang != "ko":
+        chain.append("ko")
+    out: list[str] = []
+    for code in chain:
+        if code not in out:
+            out.append(code)
+    return out
+
+
+def _is_found(value: Any) -> bool:
+    return value is not None and value != ""
+
+
+def merge_fallback(values: list[Any]) -> Any:
+    """Bake the runtime fallback chain into one dict.
+
+    Mirrors js/i18n.js lookupWithFallback (first value that is not null/"")
+    at every path, and js/content-body.js getBody (first non-empty array).
+    Returns None when nothing in the chain has a value.
+    """
+    first = None
+    for value in values:
+        if _is_found(value):
+            first = value
+            break
+    if first is None:
+        return None
+    if isinstance(first, dict):
+        keys: list[str] = []
+        seen: set[str] = set()
+        for value in values:
+            if isinstance(value, dict):
+                for key in value:
+                    if key not in seen:
+                        seen.add(key)
+                        keys.append(key)
+        out: dict[str, Any] = {}
+        for key in keys:
+            merged = merge_fallback(
+                [v.get(key) if isinstance(v, dict) else None for v in values]
+            )
+            if merged is not None:
+                out[key] = merged
+        return out
+    if isinstance(first, list):
+        for value in values:
+            if isinstance(value, list) and value:
+                return value
+        return first
+    return first

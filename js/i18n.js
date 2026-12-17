@@ -379,7 +379,87 @@ window.GuideUrlState = {
       var val = lookup(dict, path);
       if (val != null && val !== "") return val;
     }
+    requestMissingPart(path, lang);
     return undefined;
+  }
+
+  /* ---- Split bundles (i18n/messages.js loader → i18n/dist/{lang}/{part}.js) ----
+   * Each language ships as core + heavy parts. The loader preloads what the page
+   * path needs; anything else is fetched here on first use, then the page is
+   * re-applied and guide:langchange (detail.reason = "parts") lets modules re-render.
+   * Without the loader (old full messages.js) every function below is a no-op.
+   */
+  function bundleLoader() {
+    var L = window.__I18N_LOADER__;
+    return L && typeof L.url === "function" ? L : null;
+  }
+
+  var partRequests = {};
+  var partsUsed = {};
+
+  function loadPart(lang, part) {
+    var L = bundleLoader();
+    if (!L || L.isLoaded(lang, part)) return Promise.resolve(true);
+    var id = lang + "/" + part;
+    if (partRequests[id]) return partRequests[id];
+    partRequests[id] = new Promise(function (resolve) {
+      var s = document.createElement("script");
+      s.src = L.url(lang, part);
+      s.async = false;
+      s.onload = function () {
+        L.mark(lang, part);
+        resolve(true);
+      };
+      s.onerror = function () {
+        console.warn("[i18n] Failed to load", s.src);
+        delete partRequests[id];
+        resolve(false);
+      };
+      (document.head || document.documentElement).appendChild(s);
+    });
+    return partRequests[id];
+  }
+
+  /** Core + every part this page has used so far (page parts and lazy ones). */
+  function loadBundle(lang) {
+    var L = bundleLoader();
+    if (!L) return Promise.resolve(true);
+    var wanted = ["core"];
+    (L.pageParts || []).forEach(function (p) {
+      if (wanted.indexOf(p) === -1) wanted.push(p);
+    });
+    Object.keys(partsUsed).forEach(function (p) {
+      if (wanted.indexOf(p) === -1) wanted.push(p);
+    });
+    return Promise.all(
+      wanted.map(function (p) {
+        return loadPart(lang, p);
+      })
+    ).then(function (results) {
+      return results[0];
+    });
+  }
+
+  var partRefreshQueued = false;
+
+  function requestMissingPart(path, lang) {
+    var L = bundleLoader();
+    if (!L || !path || !lang) return;
+    var top = String(path).split(".")[0];
+    if (L.parts.indexOf(top) === -1) return;
+    partsUsed[top] = true;
+    if (L.isLoaded(lang, top) || partRequests[lang + "/" + top]) return;
+    loadPart(lang, top).then(function (ok) {
+      if (!ok || partRefreshQueued || lang !== getLang()) return;
+      partRefreshQueued = true;
+      setTimeout(function () {
+        partRefreshQueued = false;
+        reapply();
+        document.dispatchEvent(
+          new CustomEvent("guide:langchange", { detail: { lang: lang, reason: "parts" } })
+        );
+      }, 0);
+    });
   }
 
   function labelFor(code) {
@@ -442,6 +522,41 @@ window.GuideUrlState = {
     });
   }
 
+  /**
+   * data-i18n-html strings come from CMS input, auto-translation and scraped
+   * place data. Keep their formatting tags but drop anything executable.
+   */
+  function safeHtml(markup) {
+    if (markup.indexOf("<") === -1) return markup;
+    try {
+      var tpl = document.createElement("template");
+      tpl.innerHTML = markup;
+      var bad = tpl.content.querySelectorAll("script,style,iframe,object,embed,link,meta,base,form");
+      for (var i = 0; i < bad.length; i++) bad[i].parentNode.removeChild(bad[i]);
+      var all = tpl.content.querySelectorAll("*");
+      for (var j = 0; j < all.length; j++) {
+        var attrs = Array.prototype.slice.call(all[j].attributes);
+        for (var k = 0; k < attrs.length; k++) {
+          var name = attrs[k].name.toLowerCase();
+          var value = String(attrs[k].value || "").replace(/[\s\u0000-\u001f]/g, "").toLowerCase();
+          if (
+            name.indexOf("on") === 0 ||
+            ((name === "href" || name === "src" || name === "xlink:href" || name === "action") &&
+              (value.indexOf("javascript:") === 0 || value.indexOf("vbscript:") === 0 ||
+                (value.indexOf("data:") === 0 && value.indexOf("data:image/") !== 0)))
+          ) {
+            all[j].removeAttribute(attrs[k].name);
+          }
+        }
+      }
+      var box = document.createElement("div");
+      box.appendChild(tpl.content);
+      return box.innerHTML;
+    } catch (e) {
+      return markup;
+    }
+  }
+
   function applyInRoot(root, lang) {
     if (!root || !root.querySelectorAll) return;
     root.querySelectorAll("[data-i18n]").forEach(function (el) {
@@ -459,7 +574,7 @@ window.GuideUrlState = {
         }
       }
       if (el.hasAttribute("data-i18n-html")) {
-        el.innerHTML = String(val);
+        el.innerHTML = safeHtml(String(val));
       } else {
         el.textContent = String(val);
       }
@@ -534,6 +649,17 @@ window.GuideUrlState = {
       return dict;
     }
 
+    var L = bundleLoader();
+    if (L && !L.isLoaded(lang, "core")) {
+      return loadBundle(lang).then(function (ok) {
+        if (ok && window.__I18N_MESSAGES__ && window.__I18N_MESSAGES__[lang]) {
+          cache[lang] = window.__I18N_MESSAGES__[lang];
+          return done(cache[lang]);
+        }
+        return loadJson();
+      });
+    }
+
     if (cache[lang]) return Promise.resolve(done(cache[lang]));
 
     if (window.__I18N_MESSAGES__ && window.__I18N_MESSAGES__[lang]) {
@@ -541,6 +667,9 @@ window.GuideUrlState = {
       return Promise.resolve(done(cache[lang]));
     }
 
+    return loadJson();
+
+    function loadJson() {
     var url = i18nDir() + encodeURIComponent(lang) + ".json";
     return fetch(url)
       .then(function (res) {
@@ -562,16 +691,21 @@ window.GuideUrlState = {
         var banner = document.querySelector("[data-i18n-fallback]");
         if (banner) banner.hidden = false;
       });
+    }
   }
 
   function setLang(lang) {
     var normalized = normalizeLangCode(lang);
     if (!normalized || SUPPORTED.indexOf(normalized) === -1) return;
-    persistLang(normalized);
-    syncLangQuery(normalized);
     closeLangMenus();
-    load(normalized, { silent: true }).then(function () {
-      notifyLang(normalized);
+    // Fetch the new language first so the page never shows half-loaded strings,
+    // then switch (getLang() keeps returning the old language until then).
+    loadBundle(normalized).then(function () {
+      persistLang(normalized);
+      syncLangQuery(normalized);
+      load(normalized, { silent: true }).then(function () {
+        notifyLang(normalized);
+      });
     });
   }
 

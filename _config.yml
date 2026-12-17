@@ -1,0 +1,24 @@
+# GitHub Pages (Jekyll) build settings.
+# The site itself is plain static HTML — Jekyll only copies files.
+# Everything below is source/tooling that visitors never load, so it is kept
+# out of the published site (smaller deploys, CMS/tool code not public).
+# Folders starting with "_" or "." (e.g. tool/_jobs) are already skipped by Jekyll.
+exclude:
+  - README.md
+  - pages/README.md
+  - tool
+  - templates
+  - components
+  - i18n/common
+  - i18n/pages
+  - i18n/build-bundle.py
+  - i18n/locale_routing.py
+  - i18n/README-locales.md
+  - i18n/ko.json
+  - i18n/en.json
+  - i18n/ja.json
+  - i18n/zh.json
+  - i18n/zh-Hant.json
+  - i18n/vi.json
+  - i18n/th.json
+  - i18n/ru.json

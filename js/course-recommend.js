@@ -1282,7 +1282,7 @@
 
   function thumbHtml(item) {
     var src = item.image || "";
-    var fallback = item.imageFallback || "../../Images/menu/travel-courses.png";
+    var fallback = item.imageFallback || "../../Images/menu/travel-courses.jpg";
     if (!src) return "";
     return (
       '<img class="course-tl-thumb" src="' +

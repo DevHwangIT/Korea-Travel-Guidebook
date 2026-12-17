@@ -6,6 +6,8 @@ __pycache__/
 *.egg-info/
 .eggs/
 dist/
+# …but the site's runtime i18n bundles must be committed (i18n/build-bundle.py output)
+!i18n/dist/
 build/
 
 # Virtual envs / local env

@@ -331,11 +331,11 @@
     if (opt && opt.image) {
       return "../../" + String(opt.image).replace(/^\.\//, "");
     }
-    return "../../Images/menu/foods.png";
+    return "../../Images/menu/foods.jpg";
   }
 
   function optionThumbFallback() {
-    return "../../Images/menu/foods.png";
+    return "../../Images/menu/foods.jpg";
   }
 
   function setPendingChoice(optionId) {

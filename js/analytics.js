@@ -614,6 +614,8 @@
 
   var langReady = false;
   document.addEventListener("guide:langchange", function (ev) {
+    // Lazy i18n part loaded (same language) — not a user language switch.
+    if (ev.detail && ev.detail.reason === "parts") return;
     var next = (ev.detail && ev.detail.lang) || currentLang();
     if (typeof window.gtag === "function") {
       window.gtag("set", "user_properties", { guide_lang: next });

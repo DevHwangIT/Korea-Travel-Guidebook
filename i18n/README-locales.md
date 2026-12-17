@@ -40,9 +40,11 @@ i18n/
     misc/{lang}.json           # privacy, welcome, travelUtils
     _other/{lang}.json         # unknown top-level keys
   {lang}.json                  # assembled mirror (CMS-friendly)
-  locale_routing.py            # key → folder map + merge helpers
-  build-bundle.py              # merge → messages.js (+ refresh assembled)
-  messages.js                  # runtime: window.__I18N_MESSAGES__
+  locale_routing.py            # key → folder map, bundle split (SPLIT_KEYS / PATH_PARTS)
+  build-bundle.py              # merge → dist/ + messages.js loader (+ refresh assembled)
+  messages.js                  # runtime loader (~5 KB, generated)
+  dist/{lang}/core.js          # runtime strings for one language (fallbacks baked in)
+  dist/{lang}/{part}.js        # heavy keys: places, restaurants, souvenir, …
 ```
 
 Ownership map is defined once in `i18n/locale_routing.py` (`KEY_OWNERS`).
@@ -83,6 +85,28 @@ Admin forms are **Korean-first**. On save, `tool/lib/translate.py` fills:
 `i18n_store.load_*` returns the **merged** dict. `save_*` routes each top-level key into the correct `common/` or `pages/<group>/` file and refreshes the assembled `i18n/{lang}.json` mirror, then callers rebuild `messages.js` as before.
 
 Dish/shop/place/section scaffolds write keys into **all** `i18n_store.LANGS`. Body text blocks keep per-lang keys for the full set.
+
+## Runtime bundles (dist/)
+
+`build-bundle.py` writes one folder per language. Each file already contains the
+fallback chain (lang → zh → en → ko), so a page needs only **one** language:
+
+| File | Contents | Loaded on |
+|------|----------|-----------|
+| `dist/{lang}/core.js` | every key not listed in `SPLIT_KEYS` (~100 KB) | every page |
+| `dist/{lang}/places.js` | `places` (~1.6 MB) | `pages/transportation/`, `pages/travel-courses/` |
+| `dist/{lang}/restaurants.js` | `restaurants` | `pages/foods/` |
+| `dist/{lang}/souvenir.js`, `fun.js` | | `pages/buy/`, `pages/souvenir/`, `pages/fun/` |
+| `dist/{lang}/beforeTrip.js`, `tips.js`, `shopping.js` | | `pages/before-trip/` |
+| `dist/{lang}/convenience.js` | | `pages/convenience-store/` |
+| `dist/{lang}/travelCourses.js` | | `pages/travel-courses/` |
+
+- Which parts a page preloads comes from `PATH_PARTS` in `locale_routing.py` (matched on the URL path). A page can ask for more with `<html data-i18n-parts="places restaurants">`.
+- If a page looks up a key from a part it did not preload, `js/i18n.js` fetches that part, re-applies the page and fires `guide:langchange` with `detail.reason === "parts"` (analytics ignores it). So a new page never breaks — it is only a little slower until `PATH_PARTS` covers it.
+- Switching language downloads only the new language's core + the parts in use.
+- Adding a new heavy top-level key: add it to `SPLIT_KEYS` and a `PATH_PARTS` rule, then run `build-bundle.py`.
+
+Before this split, `messages.js` held all 8 languages (~32 MB) and every page downloaded it.
 
 ## Fallback (public site)
 

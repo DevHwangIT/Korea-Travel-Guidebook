@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
 """Bump SITE_ASSET_VERSION (YYYYMMDDHHMMSS) and apply ?v= to all HTML.
 
+Also: rebuilds the food quiz catalog, normalizes page HTML
+(tool/normalize-html.py) and regenerates sitemap.xml.
+
 Usage:
   python tool/update-version.py
   double-click tool/update-version.bat
@@ -50,6 +53,19 @@ def main() -> int:
 
     summary = bump_asset_version()
     version = summary["version"]
+
+    # Keep sitemap.xml in step with the pages that exist now.
+    try:
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(
+            "generate_sitemap", TOOL_DIR / "generate-sitemap.py"
+        )
+        sitemap_mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sitemap_mod)
+        sitemap_mod.main()
+    except Exception as exc:  # noqa: BLE001
+        print(f"sitemap 갱신 실패: {exc}", file=sys.stderr)
     print(
         f"Wrote {VERSION_FILE.relative_to(ROOT).as_posix()}: "
         f"{old!r} → {version!r}"

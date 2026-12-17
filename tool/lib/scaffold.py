@@ -231,11 +231,7 @@ def render_dish_page(kind: str, slug: str, emoji: str = "🍽️") -> str:
   <link rel="stylesheet" href="{prefix}styles.css?v={version}">
 </head>
 <body>
-  <nav class="lang-switch" aria-label="Language">
-    <button type="button" data-set-lang="ko">KR</button>
-    <button type="button" data-set-lang="en">EN</button>
-    <button type="button" data-set-lang="ja">JP</button>
-  </nav>
+  <nav class="lang-switch" aria-label="Language"></nav>
 
   <header class="site-header">
     <a href="{prefix}index.html" class="site-brand" data-i18n="common.brand">Korea Travel Guide</a>
@@ -262,7 +258,7 @@ def render_dish_page(kind: str, slug: str, emoji: str = "🍽️") -> str:
 
   <footer class="site-footer">
     <hr>
-    <img src="{prefix}Images/cover/footer-korea.png" width="100%" alt="Korea Travel">
+    <img src="{prefix}Images/cover/footer-korea.jpg" width="100%" alt="Korea Travel">
     <p class="footer-note" data-i18n="common.footer">© Korea Travel Guide</p>
   </footer>
 
@@ -476,11 +472,7 @@ def render_shop_page(kind: str, dish_slug: str, shop_slug: str) -> str:
   <link rel="stylesheet" href="{prefix}styles.css?v={version}">
 </head>
 <body>
-  <nav class="lang-switch" aria-label="Language">
-    <button type="button" data-set-lang="ko">KR</button>
-    <button type="button" data-set-lang="en">EN</button>
-    <button type="button" data-set-lang="ja">JP</button>
-  </nav>
+  <nav class="lang-switch" aria-label="Language"></nav>
   <header class="site-header">
     <a href="{prefix}index.html" class="site-brand" data-i18n="common.brand">Korea Travel Guide</a>
   </header>
@@ -493,7 +485,7 @@ def render_shop_page(kind: str, dish_slug: str, shop_slug: str) -> str:
   </main>
   <footer class="site-footer">
     <hr>
-    <img src="{prefix}Images/cover/footer-korea.png" width="100%" alt="Korea Travel">
+    <img src="{prefix}Images/cover/footer-korea.jpg" width="100%" alt="Korea Travel">
     <p class="footer-note" data-i18n="common.footer"></p>
   </footer>
   <script src="{prefix}i18n/messages.js?v={version}"></script>
@@ -877,11 +869,7 @@ def render_place_page(slug: str) -> str:
   <link rel="stylesheet" href="{prefix}styles.css?v={version}">
 </head>
 <body>
-  <nav class="lang-switch" aria-label="Language">
-    <button type="button" data-set-lang="ko">KR</button>
-    <button type="button" data-set-lang="en">EN</button>
-    <button type="button" data-set-lang="ja">JP</button>
-  </nav>
+  <nav class="lang-switch" aria-label="Language"></nav>
   <header class="site-header">
     <a href="{prefix}index.html" class="site-brand" data-i18n="common.brand">Korea Travel Guide</a>
   </header>
@@ -918,7 +906,7 @@ def render_place_page(slug: str) -> str:
   </main>
   <footer class="site-footer">
     <hr>
-    <img src="{prefix}Images/cover/footer-korea.png" width="100%" alt="Korea Travel">
+    <img src="{prefix}Images/cover/footer-korea.jpg" width="100%" alt="Korea Travel">
     <p class="footer-note" data-i18n="common.footer">© Korea Travel Guide</p>
   </footer>
   <script src="{prefix}i18n/messages.js?v={version}"></script>

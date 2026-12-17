@@ -901,5 +901,11 @@ def download_image_to(dest: Path, url: str) -> bool:
         if len(data) < 1000:
             return False
     dest.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        from .images import optimize_for_web
+
+        data, _note = optimize_for_web(data, dest)
+    except Exception:  # noqa: BLE001
+        pass
     dest.write_bytes(data)
     return True
