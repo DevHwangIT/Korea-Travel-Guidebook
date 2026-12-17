@@ -5,6 +5,7 @@
 # Folders starting with "_" or "." (e.g. tool/_jobs) are already skipped by Jekyll.
 exclude:
   - README.md
+  - docs
   - pages/README.md
   - tool
   - templates
